@@ -1,17 +1,32 @@
 from __future__ import annotations
 
 import random
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Protocol
 
 from wolfbot import const
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from wolfbot.solvers import SolverState
     from wolfbot.statements import Statement
 
+    class ExpectimaxPlayer(Protocol):
+        """Player interface required by expectimax search."""
+
+        @property
+        def player_index(self) -> int: ...
+
+        @property
+        def statements(self) -> Sequence[Statement]: ...
+
+        def eval_fn(self, statement_list: tuple[Statement, ...]) -> int: ...
+
+        def is_evil(self) -> bool: ...
+
 
 def expectimax(
-    player_obj: Any,
+    player_obj: ExpectimaxPlayer,
     expected_statements: dict[int, tuple[Statement, ...]],
     statement_list: tuple[Statement, ...],
     state: SolverState,

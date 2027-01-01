@@ -222,8 +222,8 @@ class Statistics:
         """
         Returns the dictionary of metric name to metric name.
         """
-        results = {
-            getattr(metric.function, "__name__", "<unknown>"): metric.average
+        results: dict[str, float] = {
+            str(getattr(metric.function, "__name__", "<unknown>")): metric.average
             for metric in self.metrics
         }
         results["num_games"] = self.num_games

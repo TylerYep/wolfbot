@@ -1,6 +1,6 @@
 import json
 from collections import defaultdict
-from typing import Any
+from typing import Any, cast
 
 from wolfbot import const
 from wolfbot.log import logger
@@ -18,8 +18,9 @@ def get_statement_rl(
     from wolfbot.encoder import WolfBotDecoder  # noqa: PLC0415
 
     with const.EXPERIENCE_PATH.open(encoding="utf-8") as exp_file:
-        exp_dict: dict[str, dict[Statement, int]] = json.load(
-            exp_file, cls=WolfBotDecoder
+        exp_dict = cast(
+            "dict[str, dict[Statement, int]]",
+            json.load(exp_file, cls=WolfBotDecoder),
         )
     experience = defaultdict(lambda: defaultdict(int), exp_dict)
     if not experience:

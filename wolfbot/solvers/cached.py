@@ -13,7 +13,7 @@ def cached_solver(statements: tuple[Statement, ...]) -> int:
     num_statements = len(statements)
 
     def _cache_recurse(state: SolverState, ind: int = 0) -> int:
-        if ind == num_statements or state is None:
+        if ind == num_statements:
             return 0
         new_state = state.is_consistent(statements[ind])
         skip_statement = _cache_recurse(state, ind + 1)

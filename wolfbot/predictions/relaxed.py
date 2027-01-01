@@ -42,11 +42,11 @@ def log_probability_dist(solution_probs: tuple[dict[Role, float], ...]) -> None:
     If the distibution only has one nonzero value, only prints that value.
     Else prints all results as a dict.
     """
-    results = {}
+    results: dict[int, dict[Role | str, float]] = {}
     for index, probs in enumerate(solution_probs):
         prob_values = set(probs.values())
         if len(prob_values) == 1:
-            results[index] = {cast(Role, "ALL"): round(next(iter(prob_values)), 3)}
+            results[index] = {"ALL": round(next(iter(prob_values)), 3)}
         elif len(prob_values) == 2:
             results[index] = {
                 role: round(score, 3) for role, score in probs.items() if score > 0

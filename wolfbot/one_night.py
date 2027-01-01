@@ -3,7 +3,6 @@ import json
 import logging
 import random
 from collections import Counter
-from typing import cast
 
 from tqdm import trange
 
@@ -95,7 +94,7 @@ def night_falls(
 
     # Awaken each player in order and initialize the Player object.
     game_roles = list(original_roles)
-    player_objs = cast(list[Player], [None] * const.NUM_PLAYERS)
+    player_objs: list[Player | None] = [None] * const.NUM_PLAYERS
 
     for awaken_role in const.AWAKE_ORDER:
         if awaken_role is Role.NONE and Role.DOPPELGANGER in const.ROLE_SET:
@@ -104,8 +103,10 @@ def night_falls(
             for i in range(const.NUM_PLAYERS):
                 if original_roles[i] is Role.DOPPELGANGER:
                     game_roles[i] = Role.DOPPELGANGER
-                    if player_objs[i].new_role in const.AWAKE_ORDER[5:-1]:
-                        role_obj = get_role_obj(player_objs[i].new_role)
+                    doppelganger = player_objs[i]
+                    assert doppelganger is not None
+                    if doppelganger.new_role in const.AWAKE_ORDER[5:-1]:
+                        role_obj = get_role_obj(doppelganger.new_role)
                         _ = role_obj.awake_init(i, game_roles)  # TODO: save this info
             logger.info("Doppelganger, go back to sleep.\n")
 
@@ -126,7 +127,11 @@ def night_falls(
 
     UserState.night_falls()
     logger.info("\n-- GAME BEGINS --\n")
-    return tuple(player_objs[: const.NUM_PLAYERS]), tuple(game_roles)
+    initialized_players: list[Player] = []
+    for player in player_objs:
+        assert player is not None
+        initialized_players.append(player)
+    return tuple(initialized_players), tuple(game_roles)
 
 
 def get_player_multistatements(
@@ -316,10 +321,8 @@ def override_players(game_roles: list[Role]) -> None:
             random_player_ind = random.randrange(const.NUM_PLAYERS)
             swap_characters(game_roles, role_ind, random_player_ind)
 
-    if (
-        const.FIXED_WOLF_INDEX is not None
-        and (wolf_inds := find_all_player_indices(game_roles, Role.WOLF))
-        and const.FIXED_WOLF_INDEX >= 0
+    if const.FIXED_WOLF_INDEX >= 0 and (
+        wolf_inds := find_all_player_indices(game_roles, Role.WOLF)
     ):
         wolf_ind = random.choice(wolf_inds)
         if wolf_ind != const.FIXED_WOLF_INDEX:

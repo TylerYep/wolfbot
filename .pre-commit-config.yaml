@@ -12,16 +12,15 @@ repos:
     hooks:
       - id: ty
         name: ty
-        entry: uvx ty check
+        entry: uv run ty check
         language: system
         types: [python]
         pass_filenames: false
-        require_serial: true
 
       - id: pytest
         name: pytest
         entry: uv run pytest --cov=wolfbot --cov-report=html --durations=0 --ignore=tests/integration_test
-        language: python
+        language: system
         types: [python]
         always_run: true
         pass_filenames: false

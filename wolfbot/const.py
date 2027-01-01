@@ -6,7 +6,7 @@ import random
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from wolfbot.enums import Role, Solver
 from wolfbot.log import logger
@@ -58,7 +58,7 @@ ROLES: tuple[Role, ...] = (
     Role.VILLAGER,
     Role.VILLAGER,
 )
-NUM_ROLES: int = len(ROLES)
+NUM_ROLES = cast(int, len(ROLES))
 NUM_CENTER: int = 3 if NUM_ROLES > 8 else 0
 # Randomize or use literally the order of the ROLES constant above.
 RANDOMIZE_ROLES: bool = True
@@ -114,7 +114,7 @@ EVIL_ROLES = frozenset({Role.TANNER, Role.WOLF, Role.MINION}) & ROLE_SET
 CENTER_SEER_PROB: float = 0.9
 SMART_VILLAGERS: bool = True
 SOLVER: Solver = Solver.NORMAL
-MAX_RELAXED_SOLVER_SOLUTIONS: int = 5  # len(const.VILLAGE_ROLES)
+MAX_RELAXED_SOLVER_SOLUTIONS: int | None = 5  # len(const.VILLAGE_ROLES)
 
 """ Werewolf Players """
 # Basic Wolf Player (Pruned statement set)
@@ -135,7 +135,7 @@ EXPERIENCE_PATH = Path("wolfbot/learning/simulations/wolf.json")
 """ Interactive Game Constants """
 INTERACTIVE_MODE = ARGS.user
 IS_USER = [False] * NUM_ROLES
-USER_ROLE = Role.NONE
+USER_ROLE: Role = Role.NONE
 NUM_OPTIONS = 5
 INFLUENCE_PROB = 0.1
 

@@ -98,7 +98,7 @@ class Wolf(Player):
 
         return super().get_statement(knowledge_base)
 
-    def eval_fn(self, statement_list: tuple[Statement]) -> int:
+    def eval_fn(self, statement_list: tuple[Statement, ...]) -> int:
         """
         Evaluates a complete or incomplete game.
         # wolves in a positions - # of ones that are actually wolves, size of set

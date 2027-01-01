@@ -18,9 +18,9 @@ class WolfBotEncoder(json.JSONEncoder):
         if isinstance(o, Role | Team | Player | Statement | GameResult | SavedGame):
             return o.json_repr()
         if isinstance(o, set):
-            return {"type": "Set", "data": sorted(o)}
+            return {"type": "Set", "data": sorted(cast("set[Any]", o))}
         if isinstance(o, frozenset):
-            return {"type": "FrozenSet", "data": sorted(o)}
+            return {"type": "FrozenSet", "data": sorted(cast("frozenset[Any]", o))}
         return json.JSONEncoder.default(self, o)
 
 

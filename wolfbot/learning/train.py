@@ -30,7 +30,8 @@ def get_wolf_state(
     game: GameResult,
 ) -> tuple[list[tuple[tuple[int, ...], tuple[str, ...]]], list[str]]:
     """Fetches Wolf statement from Game."""
-    states, statements = [], []
+    states: list[tuple[tuple[int, ...], tuple[str, ...]]] = []
+    statements: list[str] = []
     for wolf_ind in game.wolf_inds:
         state = (game.wolf_inds, tuple(s.sentence for s in game.statements[:wolf_ind]))
         states.append(state)
